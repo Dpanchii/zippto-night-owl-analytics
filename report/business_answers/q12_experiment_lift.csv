@@ -1,0 +1,2 @@
+control_users,treatment_users,control_orders,treatment_orders,control_orders_per_user,treatment_orders_per_user,absolute_lift,relative_lift_pct
+20902,21098,13589.0,15754.0,0.6501,0.7467,0.0966,14.85
