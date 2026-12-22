@@ -87,3 +87,35 @@ Used the official cost-sheet revenue formula for the primary profitability analy
 ### Key Learning
 
 Financial calculations must preserve the correct data granularity, reconcile against source costs and distinguish documented business rules from analytical assumptions.
+
+## Entry 04 — Experiment Analysis and Statistical Validation
+
+### Where AI helped
+
+AI assisted with experiment methodology, customer-level intent-to-treat analysis, randomization checks, statistical testing, bootstrap confidence intervals and weekly treatment-effect analysis.
+
+### How the suggestions were validated
+
+- Reconciled all 42,000 assigned customers.
+- Included customers with zero night orders.
+- Reconciled all 29,343 night orders against the cleaned dataset.
+- Verified allocated fixed operating costs against the store-night cost table.
+- Executed statistical tests using SciPy.
+- Used reproducible bootstrap resampling for AOV uncertainty.
+- Compared early and late experiment performance.
+
+### Assumptions and limitations
+
+AI suggested a sample ratio mismatch test assuming a 50:50 allocation. The project requirements did not explicitly confirm this ratio. The assumption was therefore documented rather than presented as a confirmed experiment design parameter.
+
+### Analytical judgment
+
+The positive order frequency lift was not treated as sufficient evidence of business success.
+
+Incremental variable profitability was evaluated separately from allocated contribution margin to distinguish incremental treatment economics from shared fixed operating costs.
+
+The declining weekly lift was interpreted as evidence consistent with a novelty effect rather than definitive statistical proof.
+
+### Key learning
+
+Statistical significance, business significance and long-term sustainability are distinct considerations when evaluating an experiment.
