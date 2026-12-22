@@ -61,3 +61,29 @@ Retained the validated store master mapping for city standardization. All report
 
 ### Key Learning
 AI is useful for technical guidance and identifying potential analytical approaches, but its numerical claims must be verified against source data. Final analytical decisions remain the responsibility of the analyst.
+
+## Entry 03 — Unit Economics and Profitability
+
+### AI Assistance
+
+Used AI guidance to understand contribution margin, design the order-level economics pipeline and construct a calendar spine for fixed night operating costs.
+
+### Independent Validation
+
+Executed SQL queries to validate rider cost uniqueness, order counts, missing financial values, eligible store-night combinations and fixed cost reconciliation.
+
+Confirmed that 896 eligible store-nights generated ₹20,60,800 in fixed operating expenditure.
+
+### Analytical Judgment
+
+Retained the separate store-night cost table rather than relying exclusively on order-level cost allocation.
+
+Although the dataset contained no zero-order store-nights, the calendar-based implementation ensures that operating expenses would not disappear if a store received no orders.
+
+### Final Decision
+
+Used the official cost-sheet revenue formula for the primary profitability analysis. Refund-adjusted profitability is treated separately as a sensitivity scenario.
+
+### Key Learning
+
+Financial calculations must preserve the correct data granularity, reconcile against source costs and distinguish documented business rules from analytical assumptions.
