@@ -31,3 +31,6 @@ data/processed/
 Thumbs.db
 
 powerbi/exports/
+
+# Automated testing cache
+.pytest_cache/

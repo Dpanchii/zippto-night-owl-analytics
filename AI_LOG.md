@@ -154,3 +154,37 @@ complexity.
 I also compared alternative demand estimates
 and documented the limitations of the
 empirical planning range.
+
+## Bonus 3 — Chatbot Development and Validation
+
+### AI Assistance
+
+Used AI guidance for structuring the data access layer,
+question matching and automated test design.
+
+### Independent Validation
+
+Validated chatbot responses against existing SQL results,
+DuckDB tables, statistical reports and forecast outputs.
+
+### Incorrect AI-Assisted Integration
+
+During the integration of additional analytical modules,
+the original response logic for basic and unsupported
+questions was unintentionally omitted.
+
+The initial automated test run identified seven failures
+out of 28 tests.
+
+### Corrective Action
+
+Restored the missing response logic, retained the original
+validated numerical expectations and reran the test suite.
+
+All 28 tests passed.
+
+### Key Learning
+
+AI-assisted code changes require regression testing to
+ensure that new functionality does not break previously
+working features.

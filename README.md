@@ -80,3 +80,50 @@ notebooks/07_bonus_night_demand_forecast.ipynb
 
 Results:
 report/bonus/
+
+## Bonus 3 — Ask the Data
+
+Developed a Streamlit-based, rule-based analytical chatbot
+that retrieves validated business insights from DuckDB
+and analytical report exports.
+
+### Supported Analysis
+
+- Business overview and order metrics
+- City-level profitability
+- Free-delivery experiment analysis
+- Customer daytime purchasing behaviour
+- Four-week night demand forecast
+
+### Features
+
+- 21 predefined analytical questions
+- Categorised question selection
+- Source references for analytical responses
+- Unsupported question handling
+- Read-only database access
+
+### Running the Application
+
+Install the required dependencies and ensure the local
+DuckDB analytical database has been created.
+
+```bash
+python -m streamlit run app/ask_data.py
+```
+
+### Validation
+
+All 28 automated tests passed, covering supported
+questions, input normalization, unsupported questions,
+financial reconciliation and analytical consistency.
+
+```bash
+python -m pytest tests/test_ask_data.py -v
+```
+
+### Limitations
+
+The application supports predefined analytical questions
+rather than unrestricted natural-language SQL generation.
+Forecasts relate to the dataset's forecast horizon.
