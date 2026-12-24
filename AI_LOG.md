@@ -137,3 +137,20 @@ customers and tested both results statistically.
 I retained the sensitivity analysis and
 distinguished observational findings from
 causal conclusions.
+
+## Entry 06 — Demand Forecasting
+
+AI assisted with identifying suitable
+forecasting methods and evaluation metrics.
+
+I validated historical demand, implemented
+a chronological train-validation split and
+compared three forecasting models.
+
+I selected Seasonal Naive based on its
+lower forecast error rather than model
+complexity.
+
+I also compared alternative demand estimates
+and documented the limitations of the
+empirical planning range.

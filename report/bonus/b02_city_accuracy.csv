@@ -1,0 +1,5 @@
+city,weekly_mae,total_actual_orders,total_absolute_error,wape_pct
+Bengaluru,15.5,4844,62,1.2799339388934765
+Gurugram,17.75,2567,71,2.765874561745228
+Hyderabad,16.25,2451,65,2.6519787841697267
+Mumbai,36.5,4418,146,3.3046627433227704

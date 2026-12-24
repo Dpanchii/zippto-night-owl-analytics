@@ -59,3 +59,24 @@ notebooks/06_bonus_daytime_customer_behaviour.ipynb
 
 Results:
 report/bonus/
+
+## Bonus 2 — Night Demand Forecasting
+
+Developed a four-week night demand forecast
+using 56 days of historical data.
+
+- Compared Seasonal Naive, Weekday Average
+  and Linear Trend forecasting models.
+- Selected Seasonal Naive based on validation
+  performance.
+- Achieved daily WAPE of 4.09% and weekly
+  MAE of 32 orders.
+- Forecast 14,152 night orders over four weeks.
+- Developed city-level forecasts and
+  empirical demand planning ranges.
+
+Notebook:
+notebooks/07_bonus_night_demand_forecast.ipynb
+
+Results:
+report/bonus/
