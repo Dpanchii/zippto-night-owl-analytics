@@ -35,3 +35,27 @@ In development.
 ## Author
 
 Deepanshi Singh
+## Bonus 1 — Daytime Customer Behaviour
+
+Analysed the daytime purchasing behaviour
+of 37,580 post-launch customers.
+
+Key findings:
+
+- Night users placed 13.34% fewer daytime orders.
+- 86.31% of night users also ordered during the day.
+- Dual-active users placed 0.41% more daytime
+  orders, a statistically insignificant difference.
+- Mumbai showed the strongest observed
+  dual-active daytime ordering frequency.
+- Night delivery served 1,228 night-only customers.
+
+The analysis includes city-level comparisons,
+statistical significance, confidence intervals
+and sensitivity analysis.
+
+Notebook:
+notebooks/06_bonus_daytime_customer_behaviour.ipynb
+
+Results:
+report/bonus/

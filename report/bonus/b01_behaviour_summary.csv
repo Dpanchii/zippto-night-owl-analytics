@@ -1,0 +1,4 @@
+behaviour_type,total_customers,total_day_orders,total_night_orders,avg_day_orders,avg_night_orders
+Day Only,28612,113541,0,3.9683000139801483,0.0
+Day and Night,7740,30842,25330,3.9847545219638243,3.272609819121447
+Night Only,1228,0,4013,0.0,3.267915309446254

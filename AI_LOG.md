@@ -119,3 +119,21 @@ The declining weekly lift was interpreted as evidence consistent with a novelty 
 ### Key learning
 
 Statistical significance, business significance and long-term sustainability are distinct considerations when evaluating an experiment.
+
+## Entry 05 — Customer Behaviour Analysis
+
+AI assisted with customer segmentation,
+statistical methodology and visualization.
+
+I verified the customer-level aggregation
+against the cleaned dataset and reconciled
+all 173,726 post-launch orders.
+
+The initial comparison indicated lower daytime
+frequency among night users. I examined an
+alternative comparison excluding night-only
+customers and tested both results statistically.
+
+I retained the sensitivity analysis and
+distinguished observational findings from
+causal conclusions.
