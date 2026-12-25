@@ -1,38 +1,73 @@
-Issue	Raw rows affected	Fix	Rows before	Rows after
-Mixed timestamps	102,224	Convert UTC to IST	340,249	340,249
-City inconsistencies	Pending SQL verification	Store master mapping	340,249	Pending
-Invalid financial values	0	Explicit type conversion	340,249	Pending
-Test orders	917	Exclude test records	Pending	Pending
-Duplicates	Pending	Investigate repeated IDs	Pending	Pending
-Negative refund rows	Pending	Reconcile with original orders	Pending	Pending
+# Data Quality Audit
 
+## Objective
 
-Issue	Raw affected rows	Resolution
-Mixed UTC and IST	102,224	Converted to IST
-Inconsistent city labels	102,359	Store master mapping
-Invalid financial types	0	Explicit decimal conversion
-Invalid timestamps	0	Validated timestamp conversion
-Exact duplicates	1,133	Business-record deduplication
-Logical duplicates	Calculate now	Normalized business attributes
-Test records	917	Boolean exclusion
-Unknown customer records	917	Resolved through test exclusion
-Refund records	Pending	Reconcile with delivered orders
-Non-delivered orders	Pending	Final status filtering
+Prepare a reliable analytical dataset by resolving
+duplicates, inconsistent city names, mixed timestamps,
+test records and refund transactions before conducting
+business analysis.
 
+## Data Quality Issues and Resolutions
 
-Issue	Affected rows	Resolution
-UTC timestamps	102,224	Convert to IST
-Noncanonical city labels	102,359	Store master mapping
-Exact duplicates	1,133	Remove repeated records
-Additional logical duplicates	2,569	Compare normalized business attributes
-Raw test records	917	Boolean flag
-Test records after deduplication	900	Exclude
-Unknown customers	917 raw	Resolved through test exclusion
-Refund transactions	10,005	Aggregate and attach to original order
-Cancelled orders	8,661	Exclude from final delivered dataset
-Add the sequential row reconciliation table:
-Stage	Before	After	Reduction
-Normalization	340,249	340,249	0
-Deduplication	340,249	336,547	3,702
-Test exclusion	336,547	335,647	900
-Refund reconciliation and delivered filtering	335,647	316,981*	18,666
+| Issue | Affected records | Resolution |
+|---|---:|---|
+| Mixed UTC and IST timestamps | 102,224 | Converted UTC timestamps to IST |
+| Noncanonical city labels | 102,359 | Standardized using the store master |
+| Exact duplicate records | 1,133 | Removed repeated records |
+| Additional logical duplicates | 2,569 | Deduplicated using normalized business attributes |
+| Raw test records | 917 | Identified using the test flag |
+| Test records after deduplication | 900 | Excluded from business analysis |
+| Unknown customer references | 917 | Resolved through test-record exclusion |
+| Refund transactions | 10,005 | Aggregated and reconciled with original orders |
+| Cancelled orders | 8,661 | Excluded from delivered-order analysis |
+| Invalid timestamp conversions | 0 | Validated timestamp conversion |
+| Invalid financial types | 0 | Validated decimal conversion |
+
+## Sequential Row Reconciliation
+
+| Transformation | Before | After | Reduction |
+|---|---:|---:|---:|
+| Normalization | 340,249 | 340,249 | 0 |
+| Deduplication | 340,249 | 336,547 | 3,702 |
+| Test-record exclusion | 336,547 | 335,647 | 900 |
+| Refund reconciliation and delivered-order filtering | 335,647 | 316,981 | 18,666 |
+
+Total records removed: 23,268.
+
+Final analytical dataset: 316,981 delivered orders.
+
+Issue counts are not necessarily mutually exclusive.
+The sequential reconciliation avoids double-counting.
+
+## Analytical Decisions
+
+- All order timestamps were standardized to IST before
+  defining the midnight-to-4 AM delivery window.
+- City names were standardized using store IDs rather
+  than relying on inconsistent order-level city labels.
+- Refund transactions were attached to original
+  delivered orders instead of being treated as
+  independent purchases.
+- Test and cancelled orders were excluded from
+  operational and financial metrics.
+- Source financial values and primary cost-sheet rules
+  were preserved for profitability calculations.
+
+## Validation
+
+Row counts, timestamp conversions, financial types,
+deduplication and customer references were checked
+during the SQL transformation process.
+
+The final analytical dataset was reconciled to
+316,981 delivered orders.
+
+## Reproducibility
+
+- `notebooks/01_data_profiling.ipynb`
+- `notebooks/02_sql_cleaning.ipynb`
+- `sql/01_normalize_orders.sql`
+- `sql/02_deduplicate_orders.sql`
+- `sql/03_exclude_test_orders.sql`
+- `sql/04_reconcile_refunds.sql`
+- `sql/05_create_clean_orders.sql`

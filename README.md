@@ -1,129 +1,189 @@
 # Zippto Night Owl Analytics
 
-## Problem Statement
+An end-to-end business intelligence and statistical
+analysis project evaluating the profitability,
+customer behaviour and growth potential of
+Zippto's night delivery operations.
 
-Zippto launched midnight-to-4 AM grocery delivery
-across four cities. This project evaluates whether
-night delivery is financially sustainable and
-whether free delivery builds customer habits.
+**Author:** Deepanshi Singh
 
-## Business Objectives
+## Live Dashboard
 
-- Clean and validate raw transactional data.
-- Evaluate night versus day unit economics.
-- Answer 12 core business questions.
-- Analyse the free-delivery A/B experiment.
-- Build an interactive Power BI dashboard.
-- Forecast night delivery demand.
-- Provide evidence-based recommendations to the CFO.
+[View the interactive Power BI dashboard](https://app.powerbi.com/view?r=eyJrIjoiYTFiMDcxYTgtNDk2YS00Nzc3LTgzYTctMWVlNzM5YzUxMjU2IiwidCI6IjM4ZjYyOTI2LTc1NTktNGFlZi04NGFlLWNiNWUxNzI0MDZmYiJ9)
+
+## Business Problem
+
+Zippto introduced midnight-to-4 AM grocery delivery
+across four cities and conducted a free-delivery
+experiment to evaluate customer adoption.
+
+The project investigates whether these operations
+are financially sustainable and whether the
+promotion creates lasting customer demand.
+
+## Executive Findings
+
+- Night delivery recorded 29,343 post-launch orders
+  but generated a negative contribution margin
+  of ₹21.52 per order.
+- Bengaluru is closest to break-even, followed by
+  Mumbai.
+- Free delivery increased night order frequency
+  by 14.85% but reduced variable margin by
+  ₹12.48 per assigned user.
+- Promotional uplift declined to approximately
+  zero by Week 8.
+
+## Business Recommendation
+
+Avoid a blanket expansion of free night delivery.
+
+Prioritize targeted operating and pricing
+experiments in cities closest to break-even,
+while addressing demand and fixed-cost challenges
+in the weaker markets.
+
+[Read the CFO decision memo](docs/CFO_Memo.pdf)
+
+## Mandatory Deliverables
+
+| Deliverable | Documentation |
+|---|---|
+| M1 — Data quality | [Data Quality Audit](docs/data_quality_audit.md) |
+| M2 — Unit economics | [Unit Economics](docs/unit_economics.md) |
+| M3 — Business questions | [Answer Table](docs/business_answers.md) |
+| M4 — Experiment readout | [Experiment Analysis](docs/experiment_analysis.md) |
+| M5 — Interactive dashboard | Live Power BI link above |
+| M6 — CFO memo | [Decision Memo](docs/CFO_Memo.pdf) |
+| M7 — AI judgment | [AI Usage and Validation Log](AI_LOG.md) |
+
+## Bonus Analyses
+
+### 1. Daytime Customer Behaviour
+
+Evaluated daytime purchasing behaviour across
+37,580 post-launch customers.
+
+Night users placed 13.34% fewer daytime orders
+on average. Among dual-active customers, the
+difference was not statistically significant.
+
+[Analysis notebook](notebooks/06_bonus_daytime_customer_behaviour.ipynb)
+
+### 2. Night Demand Forecast
+
+Compared Seasonal Naive, Weekday Average
+and Linear Trend forecasting models.
+
+Seasonal Naive was selected based on validation
+performance, achieving 4.09% daily WAPE and
+a weekly MAE of 32 orders.
+
+The four-week forecast projected 14,152 night orders.
+
+[Forecast notebook](notebooks/07_bonus_night_demand_forecast.ipynb)
+
+### 3. Ask the Data
+
+Developed a Streamlit-based analytical chatbot
+supporting 21 predefined business questions.
+
+The application retrieves validated results from
+read-only DuckDB queries and analytical reports.
+
+All 28 automated validation tests passed.
+
+[Application source](app/)
+|
+[Automated tests](tests/test_ask_data.py)
 
 ## Technology Stack
 
-- Python
-- SQL
-- DuckDB
-- Pandas
+- Python, Pandas and SciPy
+- SQL and DuckDB
 - Jupyter Notebook
-- Power BI
-- DAX
+- Power BI and DAX
+- Streamlit
+- pytest
 - Git and GitHub
 
-## Project Status
+## Repository Structure
 
-In development.
+- `src/` — Data ingestion and Power BI exports
+- `sql/` — Analytical transformation and business queries
+- `notebooks/` — Reproducible analytical workflows
+- `docs/` — Business findings and decision documents
+- `report/` — Aggregated analytical outputs
+- `app/` — Interactive analytics chatbot
+- `tests/` — Automated validation
 
-## Author
+## Reproducing the Analysis
 
-Deepanshi Singh
-## Bonus 1 — Daytime Customer Behaviour
+Clone the repository and install dependencies:
 
-Analysed the daytime purchasing behaviour
-of 37,580 post-launch customers.
+```bash
+python -m pip install -r requirements.txt
+```
 
-Key findings:
+Place the original project dataset in `data/raw/`.
 
-- Night users placed 13.34% fewer daytime orders.
-- 86.31% of night users also ordered during the day.
-- Dual-active users placed 0.41% more daytime
-  orders, a statistically insignificant difference.
-- Mumbai showed the strongest observed
-  dual-active daytime ordering frequency.
-- Night delivery served 1,228 night-only customers.
+Required source files:
 
-The analysis includes city-level comparisons,
-statistical significance, confidence intervals
-and sensitivity analysis.
+- orders.csv
+- customers.csv
+- stores.csv
+- riders.csv
+- experiment_assignment.csv
+- cost_rider_by_hour.csv
+- cost_sheet.json
 
-Notebook:
-notebooks/06_bonus_daytime_customer_behaviour.ipynb
+Initialize the local database:
 
-Results:
-report/bonus/
+```bash
+python src/01_load_data.py
+```
 
-## Bonus 2 — Night Demand Forecasting
+Run the notebooks in this dependency order:
 
-Developed a four-week night demand forecast
-using 56 days of historical data.
+1. 01_data_profiling.ipynb
+2. 02_sql_cleaning.ipynb
+3. 03_unit_economics.ipynb
+4. 05_experiment_analysis.ipynb
+5. 04_business_questions.ipynb
+6. 06_bonus_daytime_customer_behaviour.ipynb
+7. 07_bonus_night_demand_forecast.ipynb
 
-- Compared Seasonal Naive, Weekday Average
-  and Linear Trend forecasting models.
-- Selected Seasonal Naive based on validation
-  performance.
-- Achieved daily WAPE of 4.09% and weekly
-  MAE of 32 orders.
-- Forecast 14,152 night orders over four weeks.
-- Developed city-level forecasts and
-  empirical demand planning ranges.
+The experiment notebook precedes the business
+question notebook because Question 12 depends on
+the experiment analytical table.
 
-Notebook:
-notebooks/07_bonus_night_demand_forecast.ipynb
-
-Results:
-report/bonus/
-
-## Bonus 3 — Ask the Data
-
-Developed a Streamlit-based, rule-based analytical chatbot
-that retrieves validated business insights from DuckDB
-and analytical report exports.
-
-### Supported Analysis
-
-- Business overview and order metrics
-- City-level profitability
-- Free-delivery experiment analysis
-- Customer daytime purchasing behaviour
-- Four-week night demand forecast
-
-### Features
-
-- 21 predefined analytical questions
-- Categorised question selection
-- Source references for analytical responses
-- Unsupported question handling
-- Read-only database access
-
-### Running the Application
-
-Install the required dependencies and ensure the local
-DuckDB analytical database has been created.
+### Run the Chatbot
 
 ```bash
 python -m streamlit run app/ask_data.py
 ```
 
-### Validation
-
-All 28 automated tests passed, covering supported
-questions, input normalization, unsupported questions,
-financial reconciliation and analytical consistency.
+### Run Validation Tests
 
 ```bash
 python -m pytest tests/test_ask_data.py -v
 ```
 
-### Limitations
+## Data Privacy and Limitations
 
-The application supports predefined analytical questions
-rather than unrestricted natural-language SQL generation.
-Forecasts relate to the dataset's forecast horizon.
+Raw datasets, credentials and the local database
+are not included in the repository.
+
+The experiment covers an eight-week observation period.
+Long-term retention and promotional sustainability
+require additional evidence.
+
+Forecasts describe the original dataset's forecast
+horizon and are not live demand predictions.
+
+The chatbot uses predefined question matching rather
+than unrestricted natural-language SQL generation.
+
+## Project Status
+
+Completed.
