@@ -5,12 +5,12 @@ analysis project evaluating the profitability,
 customer behaviour and growth potential of
 Zippto's night delivery operations.
 
-**Author:** Deepanshi Singh
+**Author:**Deepanshi Singh
 
-## Live Dashboard
+## Live Project Links
 
-[View the interactive Power BI dashboard](https://app.powerbi.com/view?r=eyJrIjoiYTFiMDcxYTgtNDk2YS00Nzc3LTgzYTctMWVlNzM5YzUxMjU2IiwidCI6IjM4ZjYyOTI2LTc1NTktNGFlZi04NGFlLWNiNWUxNzI0MDZmYiJ9)
-
+- [Power BI Dashboard](https://app.powerbi.com/view?r=eyJrIjoiYTFiMDcxYTgtNDk2YS00Nzc3LTgzYTctMWVlNzM5YzUxMjU2IiwidCI6IjM4ZjYyOTI2LTc1NTktNGFlZi04NGFlLWNiNWUxNzI0MDZmYiJ9)
+- [Ask the Data — Public Chatbot](https://dpanchii.github.io/zippto-night-owl-analytics/ask-data/)
 ## Business Problem
 
 Zippto introduced midnight-to-4 AM grocery delivery
@@ -83,29 +83,44 @@ The four-week forecast projected 14,152 night orders.
 
 [Forecast notebook](notebooks/07_bonus_night_demand_forecast.ipynb)
 
-### 3. Ask the Data
 
-Developed a Streamlit-based analytical chatbot
-supporting 21 predefined business questions.
+## Live Project Links
 
-The application retrieves validated results from
-read-only DuckDB queries and analytical reports.
+- [Power BI Dashboard](https://app.powerbi.com/view?r=eyJrIjoiYTFiMDcxYTgtNDk2YS00Nzc3LTgzYTctMWVlNzM5YzUxMjU2IiwidCI6IjM4ZjYyOTI2LTc1NTktNGFlZi04NGFlLWNiNWUxNzI0MDZmYiJ9)
+- [Ask the Data — Public Chatbot](https://dpanchii.github.io/zippto-night-owl-analytics/ask-data/)
 
-All 28 automated validation tests passed.
+### Ask the Data Chatbot
 
-[Application source](app/)
-|
-[Automated tests](tests/test_ask_data.py)
+An interactive, rule-based business analytics chatbot covering:
+
+- Business performance and customer metrics
+- City-level unit economics and profitability
+- Experiment results and statistical significance
+- Daytime customer behaviour
+- Four-week night demand forecasting
+
+The original application uses Python, Streamlit and DuckDB.
+The public version uses HTML, CSS, JavaScript and validated
+aggregate results, hosted through GitHub Pages.
+
+The public deployment does not expose raw transaction data
+or customer-level information.
+
 
 ## Technology Stack
 
-- Python, Pandas and SciPy
-- SQL and DuckDB
-- Jupyter Notebook
-- Power BI and DAX
-- Streamlit
-- pytest
-- Git and GitHub
+| Category | Technologies |
+| Programming | Python, SQL |
+| Database | DuckDB |
+| Data Processing | Pandas, NumPy |
+| Statistical Analysis | SciPy |
+| Data Visualization | Matplotlib |
+| Business Intelligence | Power BI, DAX |
+| Application Development | Streamlit |
+| Automated Testing | pytest |
+| Analytical Development | Jupyter Notebook |
+| Development Environment | VS Code |
+| Version Control | Git, GitHub |
 
 ## Repository Structure
 
