@@ -188,3 +188,15 @@ All 28 tests passed.
 AI-assisted code changes require regression testing to
 ensure that new functionality does not break previously
 working features.
+
+## Public Chatbot Deployment
+
+When Streamlit Community Cloud encountered an account
+access issue, AI assisted with adapting the chatbot
+for public deployment through GitHub Pages.
+
+The public version uses validated aggregate results
+rather than exposing the original database.
+
+I tested the published interface and confirmed its
+accessibility and supported business responses.

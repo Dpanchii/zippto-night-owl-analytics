@@ -5,7 +5,7 @@ analysis project evaluating the profitability,
 customer behaviour and growth potential of
 Zippto's night delivery operations.
 
-**Author:**Deepanshi Singh
+Author:Deepanshi Singh
 
 ## Live Project Links
 
@@ -89,7 +89,7 @@ The four-week forecast projected 14,152 night orders.
 - [Power BI Dashboard](https://app.powerbi.com/view?r=eyJrIjoiYTFiMDcxYTgtNDk2YS00Nzc3LTgzYTctMWVlNzM5YzUxMjU2IiwidCI6IjM4ZjYyOTI2LTc1NTktNGFlZi04NGFlLWNiNWUxNzI0MDZmYiJ9)
 - [Ask the Data — Public Chatbot](https://dpanchii.github.io/zippto-night-owl-analytics/ask-data/)
 
-### Ask the Data Chatbot
+### 3. Ask the Data Chatbot
 
 An interactive, rule-based business analytics chatbot covering:
 
@@ -110,14 +110,17 @@ or customer-level information.
 ## Technology Stack
 
 | Category | Technologies |
+|---|---|
 | Programming | Python, SQL |
 | Database | DuckDB |
 | Data Processing | Pandas, NumPy |
 | Statistical Analysis | SciPy |
-| Data Visualization | Matplotlib |
+| Visualization | Matplotlib |
 | Business Intelligence | Power BI, DAX |
 | Application Development | Streamlit |
-| Automated Testing | pytest |
+| Public Web Interface | HTML, CSS, JavaScript |
+| Deployment | GitHub Pages |
+| Automated Testing | Pytest |
 | Analytical Development | Jupyter Notebook |
 | Development Environment | VS Code |
 | Version Control | Git, GitHub |
