@@ -1,0 +1,145 @@
+{
+  "categories": {
+    "Business Overview": [
+      "How many total orders?",
+      "How many night orders?",
+      "How many customers?",
+      "What is the night order share?"
+    ],
+    "Unit Economics": [
+      "Are night orders profitable?",
+      "What is the night margin?",
+      "Which city is closest to break-even?",
+      "Which city has the highest night demand?",
+      "Show city-level profitability"
+    ],
+    "Experiment Analysis": [
+      "Did free delivery work?",
+      "Show experiment results",
+      "What is the order lift?",
+      "What is the incremental margin?",
+      "Was the conversion improvement significant?",
+      "Was there a novelty effect?"
+    ],
+    "Customer Behaviour": [
+      "Do night users order more during the day?",
+      "Show customer behaviour",
+      "Do dual-active customers order more?"
+    ],
+    "Demand Forecast": [
+      "What is the night demand forecast?",
+      "Show city-level demand forecast",
+      "Which forecasting model was selected?"
+    ]
+  },
+  "answers": {
+    "how many total orders": {
+      "answer": "There were **173,726** total post-launch orders.",
+      "source": "Validated aggregate snapshot — clean_orders, launch weeks 1–8"
+    },
+    "how many night orders": {
+      "answer": "There were **29,343** night orders.",
+      "source": "Validated aggregate snapshot — clean_orders, launch weeks 1–8"
+    },
+    "how many customers": {
+      "answer": "There were **37,580** unique active customers.",
+      "source": "Validated aggregate snapshot — clean_orders, launch weeks 1–8"
+    },
+    "what is the night order share": {
+      "answer": "Night orders accounted for **16.89%** of post-launch orders.",
+      "source": "Validated aggregate snapshot — clean_orders, launch weeks 1–8"
+    },
+    "are night orders profitable": {
+      "answer": "Night delivery is **loss-making**.\n\n- Total contribution margin: **-₹631,513.43**\n- Margin per order: **-₹21.52**\n- Total night orders: 29,343",
+      "source": "Validated aggregate snapshot — order_economics and store_night_costs, launch weeks 1–8"
+    },
+    "what is the night margin": {
+      "answer": "Night delivery is **loss-making**.\n\n- Total contribution margin: **-₹631,513.43**\n- Margin per order: **-₹21.52**\n- Total night orders: 29,343",
+      "source": "Validated aggregate snapshot — order_economics and store_night_costs, launch weeks 1–8"
+    },
+    "which city is closest to break even": {
+      "answer": "**Bengaluru** is closest to break-even, with a contribution margin of -₹1.77 per night order.",
+      "source": "Validated aggregate snapshot — order_economics and store_night_costs, launch weeks 1–8"
+    },
+    "which city has the highest night demand": {
+      "answer": "**Bengaluru** recorded the highest night demand with 10,070 orders.",
+      "source": "Validated aggregate snapshot — order_economics and store_night_costs, launch weeks 1–8"
+    },
+    "show city level profitability": {
+      "answer": "### City-Level Night Profitability\n\n| City | Orders | Margin per Order |\n|---|---:|---:|\n| Bengaluru | 10,070 | -₹1.77 |\n| Mumbai | 8,973 | -₹9.41 |\n| Gurugram | 5,239 | -₹50.65 |\n| Hyderabad | 5,061 | -₹52.14 |\n",
+      "source": "Validated aggregate snapshot — order_economics and store_night_costs, launch weeks 1–8"
+    },
+    "did free delivery work": {
+      "answer": "### Experiment Results\n\n| Metric | Control | Free Delivery |\n|---|---:|---:|\n| Assigned users | 20,902 | 21,098 |\n| Conversion | 21.18% | 21.53% |\n| Orders per user | 0.6501 | 0.7467 |\n| AOV | ₹474.54 | ₹475.54 |\n| Variable margin per user | ₹40.30 | ₹27.82 |\n\n**Relative order lift:** 14.85%\n\n**Incremental variable margin per user:** -₹12.48\n\nFree delivery increased order frequency, but reduced variable profitability. A broad rollout is not recommended without improving the economics.",
+      "source": "Validated aggregate snapshot — experiment_customer_metrics; validated statistical and weekly experiment results, launch weeks 1–8"
+    },
+    "show experiment results": {
+      "answer": "### Experiment Results\n\n| Metric | Control | Free Delivery |\n|---|---:|---:|\n| Assigned users | 20,902 | 21,098 |\n| Conversion | 21.18% | 21.53% |\n| Orders per user | 0.6501 | 0.7467 |\n| AOV | ₹474.54 | ₹475.54 |\n| Variable margin per user | ₹40.30 | ₹27.82 |\n\n**Relative order lift:** 14.85%\n\n**Incremental variable margin per user:** -₹12.48\n\nFree delivery increased order frequency, but reduced variable profitability. A broad rollout is not recommended without improving the economics.",
+      "source": "Validated aggregate snapshot — experiment_customer_metrics; validated statistical and weekly experiment results, launch weeks 1–8"
+    },
+    "what is the order lift": {
+      "answer": "Free delivery increased night order frequency by **14.85%**.\n\n- Absolute increase: 0.0966 orders per user\n- 95% confidence interval: [0.0670, 0.1262]\n- p-value: 1.661e-10\n\nThe increase is statistically significant.",
+      "source": "Validated aggregate snapshot — experiment_customer_metrics; validated statistical and weekly experiment results, launch weeks 1–8"
+    },
+    "what is the incremental margin": {
+      "answer": "Free delivery reduced variable margin by **₹12.48** per assigned user.\n\n- 95% confidence interval: [-₹14.16, -₹10.80]\n- p-value: 5.503e-48\n\nThe negative margin effect is statistically significant.",
+      "source": "Validated aggregate snapshot — experiment_customer_metrics; validated statistical and weekly experiment results, launch weeks 1–8"
+    },
+    "was the conversion improvement significant": {
+      "answer": "No. The experiment did not establish a statistically significant improvement in conversion.\n\n- Conversion difference: 0.35 percentage points\n- p-value: 0.3773\n- 95% confidence interval: [-0.43, 1.14] percentage points\n\nThe AOV confidence interval also includes zero.",
+      "source": "Validated aggregate snapshot — experiment_customer_metrics; validated statistical and weekly experiment results, launch weeks 1–8"
+    },
+    "was there a novelty effect": {
+      "answer": "The weekly results are consistent with a novelty effect.\n\n- Week 1 relative uplift: 36.57%\n- Week 8 relative uplift: -0.03%\n\nThe initial treatment advantage largely disappeared by Week 8. This suggests that the early increase may not be sustainable.\n\nHowever, the descriptive trend alone does not establish a statistically significant novelty effect.",
+      "source": "Validated aggregate snapshot — experiment_customer_metrics; validated statistical and weekly experiment results, launch weeks 1–8"
+    },
+    "do night users order more during the day": {
+      "answer": "### Daytime Customer Behaviour\n\n| Customer group | Avg. daytime orders |\n|---|---:|\n| Day-only users | 3.9683 |\n| All night users | 3.4391 |\n| Dual-active users | 3.9848 |\n\nNight users recorded **13.34% fewer** daytime orders on average.\n\n- Overall comparison p-value: 5.980e-47\n- Dual-active comparison p-value: 0.6620\n\nAmong customers active during both periods, no statistically significant difference in daytime order frequency was established.\n\nThis is an observational comparison, not evidence of a causal effect.",
+      "source": "Bonus 1 — validated customer behaviour and statistical report exports"
+    },
+    "show customer behaviour": {
+      "answer": "### Daytime Customer Behaviour\n\n| Customer group | Avg. daytime orders |\n|---|---:|\n| Day-only users | 3.9683 |\n| All night users | 3.4391 |\n| Dual-active users | 3.9848 |\n\nNight users recorded **13.34% fewer** daytime orders on average.\n\n- Overall comparison p-value: 5.980e-47\n- Dual-active comparison p-value: 0.6620\n\nAmong customers active during both periods, no statistically significant difference in daytime order frequency was established.\n\nThis is an observational comparison, not evidence of a causal effect.",
+      "source": "Bonus 1 — validated customer behaviour and statistical report exports"
+    },
+    "do dual active customers order more": {
+      "answer": "### Daytime Customer Behaviour\n\n| Customer group | Avg. daytime orders |\n|---|---:|\n| Day-only users | 3.9683 |\n| All night users | 3.4391 |\n| Dual-active users | 3.9848 |\n\nNight users recorded **13.34% fewer** daytime orders on average.\n\n- Overall comparison p-value: 5.980e-47\n- Dual-active comparison p-value: 0.6620\n\nAmong customers active during both periods, no statistically significant difference in daytime order frequency was established.\n\nThis is an observational comparison, not evidence of a causal effect.",
+      "source": "Bonus 1 — validated customer behaviour and statistical report exports"
+    },
+    "what is the night demand forecast": {
+      "answer": "### Four-Week Night Demand Forecast\n\n- Total forecast: **14,152 orders**\n- Average weekly forecast: 3,538\n- Weekly planning range: 3,461–3,615\n- Model: Seasonal Naive\n\nForecast period: 2026-11-23 to 2026-12-20.\n\nThe planning range is based on validation errors and is not a formal prediction interval.",
+      "source": "Bonus 2 — validated forecast, city allocation and model comparison exports"
+    },
+    "show city level demand forecast": {
+      "answer": "### City-Level Demand Forecast\n\n| City | Four-week orders | Share |\n|---|---:|---:|\n| Bengaluru | 4,892 | 34.57% |\n| Mumbai | 4,444 | 31.40% |\n| Gurugram | 2,476 | 17.50% |\n| Hyderabad | 2,340 | 16.53% |\n\nThese are projected orders, not observed future demand.",
+      "source": "Bonus 2 — validated forecast, city allocation and model comparison exports"
+    },
+    "which forecasting model was selected": {
+      "answer": "**Seasonal Naive** was selected based on the lowest weekly validation MAE.\n\n- Weekly MAE: 32.00\n- Daily MAE: 20.86\n- Daily WAPE: 4.09%\n\nThe model was compared against Weekday Average and Linear Trend models.",
+      "source": "Bonus 2 — validated forecast, city allocation and model comparison exports"
+    },
+    "how many orders": {
+      "answer": "There were **173,726** total post-launch orders.",
+      "source": "Validated aggregate snapshot — clean_orders, launch weeks 1–8"
+    },
+    "total orders": {
+      "answer": "There were **173,726** total post-launch orders.",
+      "source": "Validated aggregate snapshot — clean_orders, launch weeks 1–8"
+    },
+    "night orders": {
+      "answer": "There were **29,343** night orders.",
+      "source": "Validated aggregate snapshot — clean_orders, launch weeks 1–8"
+    },
+    "total customers": {
+      "answer": "There were **37,580** unique active customers.",
+      "source": "Validated aggregate snapshot — clean_orders, launch weeks 1–8"
+    },
+    "night order share": {
+      "answer": "Night orders accounted for **16.89%** of post-launch orders.",
+      "source": "Validated aggregate snapshot — clean_orders, launch weeks 1–8"
+    },
+    "how much money is zippto losing on night orders": {
+      "answer": "Night delivery is **loss-making**.\n\n- Total contribution margin: **-₹631,513.43**\n- Margin per order: **-₹21.52**\n- Total night orders: 29,343",
+      "source": "Validated aggregate snapshot — order_economics and store_night_costs, launch weeks 1–8"
+    }
+  }
+}

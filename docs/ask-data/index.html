@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore validated Zippto Night Owl business findings through an aggregate-only analytics chatbot.">
+<title>Zippto | Ask the Data</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a href="#" class="brand" aria-label="Zippto Ask the Data home">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <span><b>Zippto</b><small>Night Owl Analytics</small></span>
+    </a>
+    <div class="sidebar-section">
+      <h2>Explore the data</h2>
+      <label for="category">Analysis category</label>
+      <select id="category"></select>
+      <label for="question">Business question</label>
+      <select id="question"></select>
+      <button id="ask-selected" class="primary" disabled>Ask question</button>
+      <button id="clear" class="secondary">Clear conversation</button>
+    </div>
+    <div class="sidebar-section sources">
+      <h2>Data sources</h2>
+      <ul>
+        <li>Validated DuckDB aggregates</li>
+        <li>Experiment analysis</li>
+        <li>Customer behaviour reports</li>
+        <li>Demand forecast exports</li>
+      </ul>
+      <a href="https://github.com/Dpanchii/zippto-night-owl-analytics" target="_blank" rel="noopener noreferrer">View project repository</a>
+      <a href="https://app.powerbi.com/view?r=eyJrIjoiYTFiMDcxYTgtNDk2YS00Nzc3LTgzYTctMWVlNzM5YzUxMjU2IiwidCI6IjM4ZjYyOTI2LTc1NTktNGFlZi04NGFlLWNiNWUxNzI0MDZmYiJ9" target="_blank" rel="noopener noreferrer">View Power BI dashboard</a>
+    </div>
+    <div class="sidebar-footer">No individual customer information is included.</div>
+  </aside>
+  <main>
+    <header class="heading">
+      <div>
+        <h1>Ask the Data</h1>
+        <p>Explore Night Owl performance, profitability and experiment findings.</p>
+      </div>
+      <span class="mode">Aggregate-only demo</span>
+    </header>
+    <div class="context-bar"><span>Launch weeks 1–8</span><span>28 Sep – 22 Nov 2026</span><span>21 supported questions</span></div>
+    <section id="chat" aria-label="Conversation" aria-live="polite">
+      <div class="welcome" id="welcome">
+        <div class="welcome-mark" aria-hidden="true">◐</div>
+        <h2>What would you like to explore?</h2>
+        <p>Choose a suggested question, or type one of the supported business questions.</p>
+        <div id="suggestions" class="suggestions"></div>
+      </div>
+    </section>
+    <section class="composer">
+      <form id="question-form" autocomplete="off">
+        <label class="sr-only" for="prompt">Ask a business question</label>
+        <input id="prompt" placeholder="Ask a business question…" type="text" maxlength="500" required disabled>
+        <button class="primary send" type="submit" id="send" disabled>Send</button>
+      </form>
+      <p id="status">Loading validated results…</p>
+      <p class="fine-print">Rule-based answers from a fixed analytical snapshot. This public web demo does not query a live database or use generative AI.</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>
